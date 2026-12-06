@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the developer</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="about.css">
+<style>
+  /* demo page only: delete this block when you embed the section in your own site */
+  body { margin:0; padding:48px 16px; background:#F8F8FB }
+  :root[data-theme="dark"] body { background:#2B2D33 }
+  .theme-toggle { position:fixed; top:16px; right:16px; z-index:5; font:500 13px system-ui,sans-serif; padding:8px 14px; border-radius:9999px; border:1px solid rgba(128,128,128,.4); background:rgba(128,128,128,.15); color:inherit; cursor:pointer }
+</style>
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<button class="theme-toggle" id="theme" type="button">Toggle theme</button>
+
+<!-- ============ copy from here: the About section ============ -->
+<section class="about-dev" data-portrait="assets/developer.jpg">
+  <div class="about-hero">
+    <div class="hero-art" id="devPortrait" role="img" aria-label="Portrait of Rushi Bagul drawn in animated zeros and ones"><canvas></canvas></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="hero-cards">
+      <div class="glass">
+        <div class="pr" style="justify-content:space-between;gap:12px">
+          <h2 class="hero-name" data-dx>Rushi Bagul</h2>
+          <span class="dev-badge"><span class="dot"></span><span data-dx>DEV // ONLINE</span></span>
+        </div>
+        <p class="meta" data-dx style="margin-top:12px">Built WhatsApp Assistant: auto-replies in your own tone and language, scheduled messages, a proactive agent and per-person memory, all running locally on your PC with FastAPI and Claude.</p>
+      </div>
+      <div class="glass">
+        <div class="overline" data-dx style="margin-bottom:10px">Find me</div>
+        <div class="pr" style="justify-content:space-between;gap:12px">
+          <a class="gh" href="https://github.com/iamrishi-x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span data-dx>iamrishi-x</span></a>
+          <a class="btn primary" href="https://github.com/iamrishi-x/Whatsapp-Assistant-" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Source code</a>
+        </div>
+      </div>
+      <div class="glass quote-card" id="quote">
+        <div class="q-head">
+          <span class="q-over"><span class="dot"></span>MOTTO // 01</span>
+        </div>
+        <div class="q-body">
+          <span class="q-bar" aria-hidden="true"></span>
+          <blockquote class="q-text">
+            <span class="q-final" id="qFinal">&ldquo;I shall either find a way or make one.&rdquo;</span>
+            <span class="q-dec" id="qDec" aria-hidden="true" hidden><span id="qDone"></span><span class="q-bin" id="qBin"></span></span>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ to here ============ -->
+
+<script src="about.js"></script>
+<script>
+  /* demo page only */
+  document.getElementById("theme").onclick = () => {
+    const d = document.documentElement, dark = (d.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+    d.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("theme", d.dataset.theme); } catch (e) {}
+  };
+</script>
+</body>
+</html>
